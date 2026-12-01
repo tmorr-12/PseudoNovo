@@ -32,12 +32,6 @@ workflow FETCH_DATABASES {
     if (!params.card_db) {
         CARD_DB_DOWNLOAD()
     }
-    if (!params.genomad_db) {
-        GENOMAD_DB_DOWNLOAD()
-    }
-    if (!params.checkv_db) {
-        CHECKV_DB_DOWNLOAD()
-    }
     if (!params.defensefinder_models) {
         DEFENSE_FINDER_MODELS_DOWNLOAD()
     }
@@ -52,8 +46,6 @@ workflow FETCH_DATABASES {
     gtdb_db_ch = params.gtdb ? Channel.value(file(params.gtdb, checkIfExists: true)) : GTDB_DB_DOWNLOAD.out.gtdb_db
     bakta_db_ch = params.bakta_db ? Channel.value(file(params.bakta_db, checkIfExists: true)) : BAKTA_DB_DOWNLOAD.out.bakta_db
     card_db_ch = params.card_db ? Channel.fromPath("${params.card_db}/*", checkIfExists: true).collect() : CARD_DB_DOWNLOAD.out.card_db
-    genomad_db_ch = params.genomad_db ? Channel.value(file(params.genomad_db, checkIfExists: true)) : GENOMAD_DB_DOWNLOAD.out.genomad_db
-    checkv_db_ch = params.checkv_db ? Channel.value(file(params.checkv_db, checkIfExists: true)) : CHECKV_DB_DOWNLOAD.out.checkv_db
     defensefinder_models_ch = params.defensefinder_models ? Channel.value(file(params.defensefinder_models, checkIfExists: true)) : DEFENSE_FINDER_MODELS_DOWNLOAD.out.defensefinder_models
     gapseq_db_ch = params.gapseq_db ? Channel.value(file(params.gapseq_db, checkIfExists: true)) : GAPSEQ_DB_DOWNLOAD.out.gapseq_db
 
