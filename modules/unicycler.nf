@@ -12,6 +12,7 @@ process UNICYCLER_SHORT {
 
     output:
     tuple val(ID), path("${ID}_contigs.fa"), emit: fasta_ch
+    tuple val(ID), path("${ID}.gfa"), emit: gfa_ch
     tuple val('unicycler'), eval('TERM=xterm unicycler --version | sed "s/^.*Unicycler v//; s/ .*$//"'), topic: versions
 
     script:
@@ -29,6 +30,7 @@ process UNICYCLER_SHORT {
         --mode ${params.unicycler_mode}
 
     mv unicycler_output/assembly.fasta "${ID}_contigs.fa"
+    mv unicycler_output/assembly.gfa "${ID}.gfa"
     """
 
     stub:
