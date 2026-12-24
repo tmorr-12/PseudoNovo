@@ -6,8 +6,6 @@ include { POPPUNK_DB_DOWNLOAD } from '../modules/poppunk.nf'
 include { GTDB_DB_DOWNLOAD } from '../modules/gtdbtk.nf'
 include { BAKTA_DB_DOWNLOAD } from '../modules/bakta.nf'
 include { CARD_DB_DOWNLOAD } from '../modules/rgi.nf'
-include { GENOMAD_DB_DOWNLOAD } from '../modules/genomad.nf'
-include { CHECKV_DB_DOWNLOAD } from '../modules/checkv.nf'
 include { DEFENSE_FINDER_MODELS_DOWNLOAD } from '../modules/defense_finder.nf'
 include { GAPSEQ_DB_DOWNLOAD } from '../modules/gapseq.nf'
 
