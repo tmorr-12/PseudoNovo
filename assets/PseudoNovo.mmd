@@ -1,8 +1,4 @@
 %%metro title: PseudoNovo
-%%metro stroke_scale: 1.4
-%%metro compact_offsets: true
-%%metro font_scale: 1.5
-%%metro track_gap: 2.5
 %%metro mode: dark
 %%metro style: nfcore
 %%metro file: short_reads_in | FASTQ
@@ -10,35 +6,39 @@
 %%metro line: short | Short Reads | #0098D4
 %%metro line: long | Long Reads | #FFD300
 %%metro line: hybrid | Hybrid Reads | #F0443A
-%%metro line: help1 | * Entry point if --skip_preprocessing flag is supplied | #ffffff
+
+%%metro caption: † Entry point with '--skip_preprocessing' flag, * Processed skipped by default, ** Alternative assemblers available
 
 graph LR
-    subgraph short_pre [FASTQ Preprocessing]
+    subgraph short_pre [Read QC]
         fastqc([FastQC])
-        fastp([Fastp])
-        sylph_sh([Sylph])
+        fastp([fastp*])
+        sylph([Sylph])
+        seqtk([seqtk*])
 
         short_reads_in -->|short| fastp
         fastp -->|short| fastqc
-        fastqc -->|short| sylph_sh
+        fastqc -->|short| sylph
+        sylph -->|short| seqtk
 
-        porechop_abi([Porechop_ABI / Chopper])
-        sylph_lg([Sylph])
-        nanoplot([Nanoplot / Rasusa])
+        porechop_abi([Porechop_ABI*])
+        chopper([Chopper])
+        rasusa([Rasusa*])
 
         long_reads_in -->|long| porechop_abi
-        porechop_abi -->|long| sylph_lg
-        sylph_lg -->|long| nanoplot
+        porechop_abi -->|long| chopper
+        chopper -->|long| sylph
+        sylph -->|long| rasusa
     end
-    subgraph assembly [Assembly*]
+    subgraph assembly [Assembly†]
         %% Short read assembly
-        unicycler([Unicycler / Shovill])
+        unicycler([Unicycler**])
         _test([test])
         
         unicycler -->|short| _test
         
         %% Long read assembly
-        autocycler([Autocycler / Flye])
+        autocycler([Autocycler**])
         medaka([Medaka])
 
         autocycler -->|long| medaka
@@ -61,14 +61,12 @@ graph LR
     	bakta([Bakta])
         abricate([Abricate])
         rgi([RGI])
-        genomad([geNomad])
         defensefinder([DefenseFinder])
-        gapseq([GapSeq])
     end
 
-	sylph_sh -->|short| unicycler
-	nanoplot -->|long| autocycler
-    sylph_sh -->|hybrid| polypolish
+	seqtk -->|short| unicycler
+    seqtk -->|hybrid| polypolish
+	rasusa -->|long| autocycler
     
     _test -->|short| quast
     _test -->|short| checkm2
@@ -105,21 +103,9 @@ graph LR
     mlst -->|short,hybrid,long| rgi
 	poppunk -->|short,hybrid,long| rgi
     gtdbtk -->|short,hybrid,long| rgi
-
-	quast -->|short,hybrid,long| genomad
-    checkm2 -->|short,hybrid,long| genomad
-    mlst -->|short,hybrid,long| genomad
-    poppunk -->|short,hybrid,long| genomad
-    gtdbtk -->|short,hybrid,long| genomad
     
     quast -->|short,hybrid,long| defensefinder
     checkm2 -->|short,hybrid,long| defensefinder
     mlst -->|short,hybrid,long| defensefinder
     poppunk -->|short,hybrid,long| defensefinder
     gtdbtk -->|short,hybrid,long| defensefinder
-    
-    quast -->|short,hybrid,long| gapseq
-    checkm2 -->|short,hybrid,long| gapseq
-    mlst -->|short,hybrid,long| gapseq
-    poppunk -->|short,hybrid,long| gapseq
-    gtdbtk -->|short,hybrid,long| gapseq
